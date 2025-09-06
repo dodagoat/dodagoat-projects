@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <style>
+            form{
+                display: flex;
+                flex-direction: column;
+                width: 300px;
+                margin: auto;
+                padding: 20px;
+                background-color: gray;
+            }
+            .buttons{
+                display: grid;
+                grid-template-columns: repeat(4, 1fr);
+                gap: 5px;
+            }
+        </style>
+    </head>
+    <body>
+        <form action="">
+            <input type="text" id="screen" readonly><br>
+            <div class="buttons">
+                <button id="btnPercent" type="button">%</button><!--"type = 'button" is to prevent-->
+                <button id="btnCE" type="button">CE</button><!--the values from instantly disappearing-->
+                <button id="btnC" type="button">C</button>
+                <button id="btnDEL" type="button">DEL</button>
+
+                <button id="btnSIN" type="button">sin</button>
+                <button id="btnCOS" type="button">cos</button>
+                <button id="btnTAN" type="button">tan</button>
+                <button id="btnConstE" type="button">e</button>
+
+                <button id="btnCOSEC" type="button">cosec</button>
+                <button id="btnSEC" type="button">sec</button>
+                <button id="btnCOT" type="button">cot</button>
+                <button id="btnLN" type="button">ln</button>
+
+                <button id="btnP10" type="button">10^x</button>
+                <button id="btnLOG" type="button">log</button>
+                <button id="btnPowXY" type="button">x^y</button>
+                <button id="btnConstPi" type="button">pi</button>
+
+                <button id="btnOneOverX" type="button">1/x</button>
+                <button id="btnSquare" type="button">x^2</button>
+                <button id="btnSQRT" type="button">sqrt</button>
+                <button id="btnDiv" type="button">/</button>
+                
+                <button id="btn7" type="button">7</button>
+                <button id="btn8" type="button">8</button>
+                <button id="btn9" type="button">9</button>
+                <button id="btnMul" type="button">*</button>
+
+                <button id="btn4" type="button">4</button>
+                <button id="btn5" type="button">5</button>
+                <button id="btn6" type="button">6</button>
+                <button id="btnSub" type="button">-</button>
+
+                <button id="btn1" type="button">1</button>
+                <button id="btn2" type="button">2</button>
+                <button id="btn3" type="button">3</button>
+                <button id="btnAdd" type="button">+</button>
+
+                <button id="btnNEG" type="button">+/-</button>
+                <button id="btn0" type="button">0</button>
+                <button id="btnDEC" type="button">.</button>
+                <button id="btnSolve" type="button">=</button>
+            </div>
+        </form>
+        <script>
+            //Getting display
+            const display = document.getElementById('screen');
+            const buttons = document.querySelectorAll("button");
+
+            let expression = "";
+
+            //Loop through all buttons
+            buttons.forEach(button => {
+                button.addEventListener("click",() => {
+                    const value = button.textContent;
+                    
+                    //Handling of special cases
+                    if(button.id === "btnC"){
+                        //Clear all
+                        expression = "";
+                        display.value = "";
+                    } else if(button.id === "btnSIN"){
+                        let val = parseFloat(display.value);
+                        expression = Math.sin(val * Math.PI/180).toString();
+                        display.value = expression;
+                    } else if(button.id === "btnCOS"){
+                        let val = parseFloat(display.value);
+                        expression = Math.cos(val * Math.PI/180).toString();
+                        display.value = expression;
+                    } else if(button.id === "btnTAN"){
+                        let val = parseFloat(display.value);
+                        expression = Math.tan(val * Math.PI/180).toString();
+                        display.value = expression;
+                    } else if(button.id === "btnSEC"){
+                        let val = parseFloat(display.value);
+                        expression = Math.acos(val * Math.PI/180).toString();
+                        display.value = expression;
+                    } else if(button.id === "btnCOSEC"){
+                        let val = parseFloat(display.value);
+                        expression = Math.asin(val * Math.PI/180).toString();
+                        display.value = expression;
+                    } else if(button.id === "btnCOT"){
+                        let val = parseFloat(display.value);
+                        expression = Math.atan(val * Math.PI/180).toString();
+                        display.value = expression;
+                    }
+                     else if(button.id === "btnSQRT"){
+                        let val = parseFloat(display.value);
+                        expression = Math.sqrt(val).toString();
+                        display.value = expression;
+                    } else if(button.id === "btnLOG"){
+                        let val = parseFloat(display.value);
+                        expression = Math.log10(val).toString();
+                        display.value = expression;
+                    } else if(button.id === "btnLN"){
+                        let val = parseFloat(display.value);
+                        expression = Math.log(val * Math.PI/180).toString();
+                        display.value = expression;
+                    } else if(button.id === "btnPowXY"){
+                        expression += "**";   // the user will type the exponent next
+                        display.value = expression;
+                    } else if(button.id === "btnOneOverX"){
+                        let val = parseFloat(display.value);
+                        expression = (1/val).toString();
+                        display.value = expression;
+                    }else if(button.id === "btnP10"){
+                        let val = parseFloat(display.value);
+                        expression = Math.pow(10, val).toString();
+                        display.value = expression;
+                    } else if(button.id === "btnPercent"){
+                        let val = parseFloat(display.value);
+                        expression = (val / 100).toString()
+                        display.value = expression;
+                    } else if(button.id === "btnSquare"){
+                        let val = parseFloat(display.value);
+                        expression = Math.pow(val, 2).toString();
+                        display.value = expression;
+                    }
+                    else if(button.id === "btnConstPi"){
+                        expression += Math.PI;
+                        display.value = expression;
+                    } else if(button.id === "btnConstE"){
+                        expression += Math.E;
+                        display.value = expression;
+                    } else if(button.id === "btnDEL"){
+                        //Delete last character
+                        expression = expression.slice(0,-1);
+                        display.value = expression;
+                    } else if(button.id === "btnCE"){
+                        expression = "";
+                        display.value = "";
+                    } else if(button.id === "btnSolve"){
+                        try {
+                            //Evaluate expression
+                            expression = eval(expression).toString();
+                            display.value = expression;
+                        } catch (error) {
+                            display.value = "Error";
+                            expression = "";
+                        }
+                    } else{
+                        //Append clicked value
+                        expression += value;
+                        display.value = expression;
+                    }
+                })
+            });
+        </script>
+    </body>
+</html>
